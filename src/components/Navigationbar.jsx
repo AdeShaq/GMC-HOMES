@@ -19,6 +19,9 @@ const Navigationbar = () => {
 						<Nav.Link to="/blog" as={Link}>Blog</Nav.Link>
 						<Nav.Link to="/contact" as={Link}>Contact</Nav.Link>
 						<NavDropdown title="More" id="basic-nav-dropdown">
+							<NavDropdown.Item href="#action/3.1" to="/create-blog" as={Link}>
+								Add Post
+							</NavDropdown.Item>
 							<NavDropdown.Item href="#action/3.1">
 								Download
 							</NavDropdown.Item>

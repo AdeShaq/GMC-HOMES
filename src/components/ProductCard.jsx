@@ -1,9 +1,12 @@
 import React from 'react'
 import Card from 'react-bootstrap/Card';
 import CustomBtn from './CustomBtn'
+import { Link } from "react-router-dom";
+
 
 const ProductCard = ({ product }) => {  
   return (
+    <Link to={`/products/${product.id}`} >
     <Card className="h-100">
       <Card.Img variant="top" src={product.imgUrl} />
       <Card.Body>
@@ -14,6 +17,7 @@ const ProductCard = ({ product }) => {
         <CustomBtn bgColor='blue'>Buy Now</CustomBtn>
       </Card.Body>
     </Card>
+    </Link>
   )
 }
 
