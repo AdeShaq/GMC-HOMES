@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import Comment from './Comment';
 
 const BlogDetail = () => {
   const { id } = useParams(); // Get the post ID from the URL
@@ -19,6 +20,8 @@ const BlogDetail = () => {
         setLoading(false);
       }
     };
+
+    // WHERE WE GET OUR POST ID
     fetchPost();
   }, [id]);
 
@@ -26,18 +29,23 @@ const BlogDetail = () => {
   if (!post) return <div>Post not found.</div>;
 
   return (
-    <div className="container mt-5">
-      <h2 className="text-primary mb-3">{post.title}</h2>
-      <img src={post.postImg} alt={post.title} style={{ maxWidth: '100%', height: 'auto' }} />
-      <p className="text-secondary">Category: {post.category}</p>
-      <p className="text-secondary">Tags: {Array.isArray(post.tags) ? post.tags.join(', ') : post.tags}</p>
-      <p>{post.content}</p>
-      <small className="text-muted">
-        {post.date && !isNaN(new Date(post.date))
-          ? new Date(post.date).toLocaleDateString()
-          : ''}
-      </small>
-    </div>
+ <>
+      <div className="container mt-5">
+        <h2 className="text-primary mb-3">{post.title}</h2>
+        <img src={post.postImg} alt={post.title} style={{ maxWidth: '100%', height: 'auto' }} />
+        <p className="text-secondary">Category: {post.category}</p>
+        <p className="text-secondary">Tags: {Array.isArray(post.tags) ? post.tags.join(', ') : post.tags}</p>
+        <p>{post.content}</p>
+        <small className="text-muted">
+          {post.date && !isNaN(new Date(post.date))
+            ? new Date(post.date).toLocaleDateString()
+            : ''}
+        </small>
+      </div>
+      <div key={post._id}>
+        <Comment postId={post._id} />
+      </div>
+    </>
   );
 };
 
